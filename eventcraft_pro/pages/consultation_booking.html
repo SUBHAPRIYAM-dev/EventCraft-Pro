@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Your Consultation - EventCraft Pro</title>
+    <meta name="description" content="Schedule your complimentary discovery session with EventCraft Pro. Expert guidance for weddings, corporate events, and milestone celebrations." />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Feventcraft8748back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background text-text-primary">
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-sm border-b border-border-light">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <svg class="w-10 h-10 text-primary" viewBox="0 0 40 40" fill="currentColor">
+                        <path d="M20 2L24 14H36L26 22L30 34L20 26L10 34L14 22L4 14H16L20 2Z"/>
+                        <circle cx="20" cy="20" r="3" fill="currentColor"/>
+                    </svg>
+                    <div>
+                        <h1 class="text-xl font-playfair font-bold text-primary">EventCraft Pro</h1>
+                        <p class="text-xs text-text-secondary font-script">Crafting Extraordinary Moments</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors duration-300">Home</a>
+                    <a href="services.html" class="text-text-secondary hover:text-primary transition-colors duration-300">Services</a>
+                    <a href="portfolio_gallery.html" class="text-text-secondary hover:text-primary transition-colors duration-300">Portfolio</a>
+                    <a href="about_us.html" class="text-text-secondary hover:text-primary transition-colors duration-300">About</a>
+                    <a href="contact.html" class="text-text-secondary hover:text-primary transition-colors duration-300">Contact</a>
+                    <a href="consultation_booking.html" class="text-primary font-semibold border-b-2 border-accent">Book Consultation</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden p-2" id="mobile-menu-btn">
+                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div class="lg:hidden hidden mt-4 pb-4 border-t border-border-light" id="mobile-menu">
+                <div class="flex flex-col space-y-4 pt-4">
+                    <a href="homepage.html" class="text-text-secondary">Home</a>
+                    <a href="services.html" class="text-text-secondary">Services</a>
+                    <a href="portfolio_gallery.html" class="text-text-secondary">Portfolio</a>
+                    <a href="about_us.html" class="text-text-secondary">About</a>
+                    <a href="contact.html" class="text-text-secondary">Contact</a>
+                    <a href="consultation_booking.html" class="text-primary font-semibold">Book Consultation</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-primary-50 to-accent-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-playfair font-bold text-primary mb-6">
+                    Your Vision Deserves
+                    <span class="text-accent font-script block mt-2">Expert Guidance</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-text-secondary mb-8">
+                    Book Your Complimentary Discovery Session
+                </p>
+                <div class="bg-surface rounded-2xl p-8 shadow-deep max-w-2xl mx-auto">
+                    <div class="grid md:grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl font-playfair font-bold text-accent mb-2">98%</div>
+                            <p class="text-sm text-text-secondary">Consultation Satisfaction</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-playfair font-bold text-accent mb-2">2 Hours</div>
+                            <p class="text-sm text-text-secondary">Average Response Time</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-playfair font-bold text-accent mb-2">Free</div>
+                            <p class="text-sm text-text-secondary">Discovery Session</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Booking Section -->
+    <section class="py-20 bg-surface">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Booking Form -->
+                <div class="order-2 lg:order-1">
+                    <div class="card">
+                        <h2 class="text-3xl font-playfair font-bold text-primary mb-6">Schedule Your Consultation</h2>
+                        
+                        <form id="consultation-form" class="space-y-6">
+                            <!-- Basic Information -->
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="first-name" class="block text-sm font-semibold text-text-primary mb-2">First Name *</label>
+                                    <input type="text" id="first-name" name="firstName" required class="form-input" placeholder="Your first name" />
+                                </div>
+                                <div>
+                                    <label for="last-name" class="block text-sm font-semibold text-text-primary mb-2">Last Name *</label>
+                                    <input type="text" id="last-name" name="lastName" required class="form-input" placeholder="Your last name" />
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="email" class="block text-sm font-semibold text-text-primary mb-2">Email Address *</label>
+                                    <input type="email" id="email" name="email" required class="form-input" placeholder="your@email.com" />
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-semibold text-text-primary mb-2">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required class="form-input" placeholder="(555) 123-4567" />
+                                </div>
+                            </div>
+
+                            <!-- Event Type Selection -->
+                            <div>
+                                <label for="event-type" class="block text-sm font-semibold text-text-primary mb-2">Event Type *</label>
+                                <select id="event-type" name="eventType" required class="form-input">
+                                    <option value>Select your event type</option>
+                                    <option value="wedding">Wedding Celebration</option>
+                                    <option value="corporate">Corporate Event</option>
+                                    <option value="milestone">Milestone Celebration</option>
+                                    <option value="cultural">Cultural Celebration</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <!-- Event Details -->
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="event-date" class="block text-sm font-semibold text-text-primary mb-2">Preferred Event Date</label>
+                                    <input type="date" id="event-date" name="eventDate" class="form-input" min="2025-01-01" />
+                                </div>
+                                <div>
+                                    <label for="guest-count" class="block text-sm font-semibold text-text-primary mb-2">Expected Guest Count</label>
+                                    <select id="guest-count" name="guestCount" class="form-input">
+                                        <option value>Select guest count</option>
+                                        <option value="1-25">1-25 guests</option>
+                                        <option value="26-50">26-50 guests</option>
+                                        <option value="51-100">51-100 guests</option>
+                                        <option value="101-200">101-200 guests</option>
+                                        <option value="201-500">201-500 guests</option>
+                                        <option value="500+">500+ guests</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Budget Range -->
+                            <div>
+                                <label for="budget-range" class="block text-sm font-semibold text-text-primary mb-2">Budget Range</label>
+                                <select id="budget-range" name="budgetRange" class="form-input">
+                                    <option value>Select your budget range</option>
+                                    <option value="5000-15000">$5,000 - $15,000</option>
+                                    <option value="15000-30000">$15,000 - $30,000</option>
+                                    <option value="30000-50000">$30,000 - $50,000</option>
+                                    <option value="50000-100000">$50,000 - $100,000</option>
+                                    <option value="100000+">$100,000+</option>
+                                </select>
+                            </div>
+
+                            <!-- Wedding Specific Questions -->
+                            <div id="wedding-questions" class="hidden space-y-4">
+                                <h3 class="text-lg font-playfair font-bold text-primary">Wedding Details</h3>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="ceremony-style" class="block text-sm font-semibold text-text-primary mb-2">Ceremony Style</label>
+                                        <select id="ceremony-style" name="ceremonyStyle" class="form-input">
+                                            <option value>Select ceremony style</option>
+                                            <option value="traditional">Traditional</option>
+                                            <option value="modern">Modern</option>
+                                            <option value="destination">Destination</option>
+                                            <option value="intimate">Intimate</option>
+                                            <option value="outdoor">Outdoor</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="reception-preference" class="block text-sm font-semibold text-text-primary mb-2">Reception Preference</label>
+                                        <select id="reception-preference" name="receptionPreference" class="form-input">
+                                            <option value>Select reception style</option>
+                                            <option value="formal-dinner">Formal Dinner</option>
+                                            <option value="cocktail-party">Cocktail Party</option>
+                                            <option value="garden-party">Garden Party</option>
+                                            <option value="dance-celebration">Dance Celebration</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Corporate Specific Questions -->
+                            <div id="corporate-questions" class="hidden space-y-4">
+                                <h3 class="text-lg font-playfair font-bold text-primary">Corporate Event Details</h3>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="brand-integration" class="block text-sm font-semibold text-text-primary mb-2">Brand Integration Level</label>
+                                        <select id="brand-integration" name="brandIntegration" class="form-input">
+                                            <option value>Select integration level</option>
+                                            <option value="subtle">Subtle Branding</option>
+                                            <option value="moderate">Moderate Presence</option>
+                                            <option value="prominent">Prominent Display</option>
+                                            <option value="immersive">Immersive Experience</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="networking-objectives" class="block text-sm font-semibold text-text-primary mb-2">Networking Objectives</label>
+                                        <select id="networking-objectives" name="networkingObjectives" class="form-input">
+                                            <option value>Select primary objective</option>
+                                            <option value="team-building">Team Building</option>
+                                            <option value="client-relations">Client Relations</option>
+                                            <option value="product-launch">Product Launch</option>
+                                            <option value="industry-networking">Industry Networking</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Preferred Consultation Time -->
+                            <div>
+                                <label for="consultation-time" class="block text-sm font-semibold text-text-primary mb-2">Preferred Consultation Time</label>
+                                <select id="consultation-time" name="consultationTime" class="form-input">
+                                    <option value>Select preferred time</option>
+                                    <option value="morning">Morning (9:00 AM - 12:00 PM)</option>
+                                    <option value="afternoon">Afternoon (12:00 PM - 5:00 PM)</option>
+                                    <option value="evening">Evening (5:00 PM - 8:00 PM)</option>
+                                    <option value="weekend">Weekend</option>
+                                </select>
+                            </div>
+
+                            <!-- Additional Details -->
+                            <div>
+                                <label for="additional-details" class="block text-sm font-semibold text-text-primary mb-2">Tell us about your vision</label>
+                                <textarea id="additional-details" name="additionalDetails" rows="4" class="form-input" placeholder="Share any specific ideas, inspirations, or requirements you have in mind..."></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn-accent w-full text-lg py-4 shadow-deep hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                                Schedule My Free Consultation
+                            </button>
+
+                            <p class="text-sm text-text-secondary text-center">
+                                By submitting this form, you agree to receive communication from EventCraft Pro regarding your consultation.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Consultation Information -->
+                <div class="order-1 lg:order-2">
+                    <div class="sticky top-32">
+                        <!-- What to Expect -->
+                        <div class="card mb-8">
+                            <h3 class="text-2xl font-playfair font-bold text-primary mb-4">What to Expect</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                        <span class="text-white font-bold text-sm">1</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-text-primary mb-1">Discovery Conversation</h4>
+                                        <p class="text-sm text-text-secondary">We'll discuss your vision, preferences, and event goals in detail</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                        <span class="text-white font-bold text-sm">2</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-text-primary mb-1">Expert Recommendations</h4>
+                                        <p class="text-sm text-text-secondary">Receive personalized suggestions based on your style and budget</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                        <span class="text-white font-bold text-sm">3</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-text-primary mb-1">Custom Proposal</h4>
+                                        <p class="text-sm text-text-secondary">Get a detailed proposal tailored to your specific needs</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Team Specialization -->
+                        <div class="card mb-8">
+                            <h3 class="text-2xl font-playfair font-bold text-primary mb-4">Meet Your Specialists</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=150&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Wedding specialist" class="w-12 h-12 rounded-full object-cover" onerror="this.src='https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=150'; this.onerror=null;" />
+                                    <div>
+                                        <h4 class="font-semibold text-text-primary">Sarah Mitchell</h4>
+                                        <p class="text-sm text-text-secondary">Luxury Wedding Coordinator</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Corporate specialist" class="w-12 h-12 rounded-full object-cover" onerror="this.src='https://images.pixabay.com/photo/2016/11/29/09/38/adult-1868750_1280.jpg'; this.onerror=null;" />
+                                    <div>
+                                        <h4 class="font-semibold text-text-primary">Michael Chen</h4>
+                                        <p class="text-sm text-text-secondary">Brand Experience Director</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Milestone specialist" class="w-12 h-12 rounded-full object-cover" onerror="this.src='https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=150'; this.onerror=null;" />
+                                    <div>
+                                        <h4 class="font-semibold text-text-primary">Emma Rodriguez</h4>
+                                        <p class="text-sm text-text-secondary">Milestone Celebration Expert</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonials -->
+                        <div class="card">
+                            <h3 class="text-2xl font-playfair font-bold text-primary mb-4">Consultation Experience</h3>
+                            <div class="space-y-4">
+                                <blockquote class="border-l-4 border-accent pl-4">
+                                    <p class="text-sm text-text-secondary italic mb-2">
+                                        "The consultation was incredibly thorough and inspiring. Sarah understood our vision immediately and provided suggestions we never would have thought of."
+                                    </p>
+                                    <cite class="text-xs text-text-secondary font-semibold">- Jennifer & David, Wedding Clients</cite>
+                                </blockquote>
+                                <blockquote class="border-l-4 border-accent pl-4">
+                                    <p class="text-sm text-text-secondary italic mb-2">
+                                        "Michael's expertise in corporate branding made our product launch unforgettable. The consultation process was professional and creative."
+                                    </p>
+                                    <cite class="text-xs text-text-secondary font-semibold">- Tech Innovations Inc.</cite>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preparation Materials Section -->
+    <section class="py-20 bg-gradient-to-br from-accent-50 to-primary-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-playfair font-bold text-primary mb-4">Preparation Materials</h2>
+                <p class="text-xl text-text-secondary">Get ready for your consultation with our expert-curated resources</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Wedding Materials -->
+                <div class="card text-center">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-playfair font-bold text-primary mb-3">Wedding Package</h3>
+                    <ul class="text-sm text-text-secondary space-y-2 mb-4">
+                        <li>• Vision Board Template</li>
+                        <li>• Venue Selection Checklist</li>
+                        <li>• Style Preference Guide</li>
+                        <li>• Budget Planning Worksheet</li>
+                    </ul>
+                    <p class="text-xs text-accent font-semibold">Sent after booking confirmation</p>
+                </div>
+
+                <!-- Corporate Materials -->
+                <div class="card text-center">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-playfair font-bold text-primary mb-3">Corporate Package</h3>
+                    <ul class="text-sm text-text-secondary space-y-2 mb-4">
+                        <li>• Brand Alignment Worksheet</li>
+                        <li>• ROI Measurement Framework</li>
+                        <li>• Audience Analysis Guide</li>
+                        <li>• Event Objectives Template</li>
+                    </ul>
+                    <p class="text-xs text-accent font-semibold">Sent after booking confirmation</p>
+                </div>
+
+                <!-- Milestone Materials -->
+                <div class="card text-center">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-playfair font-bold text-primary mb-3">Milestone Package</h3>
+                    <ul class="text-sm text-text-secondary space-y-2 mb-4">
+                        <li>• Celebration Style Quiz</li>
+                        <li>• Memory Collection Ideas</li>
+                        <li>• Guest Experience Planner</li>
+                        <li>• Timeline Coordination Guide</li>
+                    </ul>
+                    <p class="text-xs text-accent font-semibold">Sent after booking confirmation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-surface">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-playfair font-bold text-primary mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl text-text-secondary">Everything you need to know about our consultation process</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="card">
+                    <button class="w-full text-left flex items-center justify-between p-4 faq-toggle" data-target="faq-1">
+                        <h3 class="text-lg font-semibold text-primary">How long does the consultation take?</h3>
+                        <svg class="w-5 h-5 text-accent transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div id="faq-1" class="hidden px-4 pb-4">
+                        <p class="text-text-secondary">Our discovery sessions typically last 60-90 minutes, allowing us to thoroughly understand your vision and provide comprehensive recommendations.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <button class="w-full text-left flex items-center justify-between p-4 faq-toggle" data-target="faq-2">
+                        <h3 class="text-lg font-semibold text-primary">Is the consultation really free?</h3>
+                        <svg class="w-5 h-5 text-accent transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div id="faq-2" class="hidden px-4 pb-4">
+                        <p class="text-text-secondary">Yes, absolutely! Our initial discovery session is completely complimentary with no obligations. We believe in building relationships through value and trust.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <button class="w-full text-left flex items-center justify-between p-4 faq-toggle" data-target="faq-3">
+                        <h3 class="text-lg font-semibold text-primary">Can we meet virtually or in-person?</h3>
+                        <svg class="w-5 h-5 text-accent transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div id="faq-3" class="hidden px-4 pb-4">
+                        <p class="text-text-secondary">We offer both options! Virtual consultations work great for initial discussions, while in-person meetings are perfect for venue visits and detailed planning sessions.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <button class="w-full text-left flex items-center justify-between p-4 faq-toggle" data-target="faq-4">
+                        <h3 class="text-lg font-semibold text-primary">What happens after the consultation?</h3>
+                        <svg class="w-5 h-5 text-accent transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div id="faq-4" class="hidden px-4 pb-4">
+                        <p class="text-text-secondary">Within 48 hours, you'll receive a detailed proposal with our recommendations, timeline, and investment options. There's no pressure to decide immediately.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Chat Widget -->
+    <div id="chat-widget" class="fixed bottom-6 right-6 z-50">
+        <button id="chat-toggle" class="bg-accent text-white p-4 rounded-full shadow-deep hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+        </button>
+        
+        <div id="chat-window" class="hidden absolute bottom-16 right-0 w-80 bg-surface rounded-lg shadow-deep border border-border">
+            <div class="bg-primary text-white p-4 rounded-t-lg">
+                <div class="flex items-center justify-between">
+                    <h4 class="font-semibold">Quick Questions?</h4>
+                    <button id="chat-close" class="text-white hover:text-accent">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="text-sm opacity-90">We're here to help with your consultation questions</p>
+            </div>
+            <div class="p-4 space-y-3">
+                <button class="w-full text-left p-3 bg-accent-50 rounded-lg hover:bg-accent-100 transition-colors duration-300 chat-question" data-question="pricing">
+                    <p class="text-sm font-semibold text-primary">What are your pricing ranges?</p>
+                </button>
+                <button class="w-full text-left p-3 bg-accent-50 rounded-lg hover:bg-accent-100 transition-colors duration-300 chat-question" data-question="timeline">
+                    <p class="text-sm font-semibold text-primary">How far in advance should I book?</p>
+                </button>
+                <button class="w-full text-left p-3 bg-accent-50 rounded-lg hover:bg-accent-100 transition-colors duration-300 chat-question" data-question="process">
+                    <p class="text-sm font-semibold text-primary">What's your planning process?</p>
+                </button>
+                <div class="pt-3 border-t border-border">
+                    <p class="text-xs text-text-secondary text-center">Or call us at (555) 123-4567</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-900 text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Company Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <svg class="w-8 h-8 text-accent" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2L24 14H36L26 22L30 34L20 26L10 34L14 22L4 14H16L20 2Z"/>
+                            <circle cx="20" cy="20" r="3" fill="currentColor"/>
+                        </svg>
+                        <div>
+                            <h3 class="text-xl font-playfair font-bold">EventCraft Pro</h3>
+                            <p class="text-sm text-gray-400 font-script">Crafting Extraordinary Moments</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4 max-w-md">
+                        Premium event orchestration platform transforming celebrations into unforgettable experiences since 2010.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-accent transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-accent transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-accent transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-playfair font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="services.html" class="text-gray-300 hover:text-accent transition-colors duration-300">Our Services</a></li>
+                        <li><a href="portfolio_gallery.html" class="text-gray-300 hover:text-accent transition-colors duration-300">Portfolio</a></li>
+                        <li><a href="about_us.html" class="text-gray-300 hover:text-accent transition-colors duration-300">About Us</a></li>
+                        <li><a href="consultation_booking.html" class="text-gray-300 hover:text-accent transition-colors duration-300">Book Consultation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-playfair font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            (555) 123-4567
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            hello@eventcraftpro.com
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-4 h-4 mr-2 mt-1 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            123 Event Plaza<br />New York, NY 10001
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 EventCraft Pro. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Event type specific questions
+        document.getElementById('event-type').addEventListener('change', function() {
+            const eventType = this.value;
+            const weddingQuestions = document.getElementById('wedding-questions');
+            const corporateQuestions = document.getElementById('corporate-questions');
+            
+            // Hide all specific questions first
+            weddingQuestions.classList.add('hidden');
+            corporateQuestions.classList.add('hidden');
+            
+            // Show relevant questions based on selection
+            if (eventType === 'wedding') {
+                weddingQuestions.classList.remove('hidden');
+            } else if (eventType === 'corporate') {
+                corporateQuestions.classList.remove('hidden');
+            }
+        });
+
+        // FAQ toggles
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const target = document.getElementById(targetId);
+                const icon = this.querySelector('svg');
+                
+                target.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // Chat widget functionality
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatWindow = document.getElementById('chat-window');
+        const chatClose = document.getElementById('chat-close');
+        
+        chatToggle.addEventListener('click', function() {
+            chatWindow.classList.toggle('hidden');
+        });
+        
+        chatClose.addEventListener('click', function() {
+            chatWindow.classList.add('hidden');
+        });
+
+        // Chat question handlers
+        document.querySelectorAll('.chat-question').forEach(button => {
+            button.addEventListener('click', function() {
+                const question = this.getAttribute('data-question');
+                let response = '';
+                
+                switch(question) {
+                    case 'pricing':
+                        response = 'Our services start at $5,000 for intimate celebrations and scale based on your specific needs. We provide detailed pricing during your consultation.';
+                        break;
+                    case 'timeline':
+                        response = 'We recommend booking 6-12 months in advance for weddings and 3-6 months for corporate events. However, we can accommodate shorter timelines when possible.';
+                        break;
+                    case 'process':
+                        response = 'Our process includes: Discovery consultation → Custom proposal → Planning & design → Vendor coordination → Day-of execution → Post-event follow-up.';
+                        break;
+                }
+                
+                alert(response); // In a real implementation, this would be a proper chat interface
+            });
+        });
+
+        // Form submission
+        document.getElementById('consultation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic form validation
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('border-error');
+                } else {
+                    field.classList.remove('border-error');
+                }
+            });
+            
+            if (isValid) {
+                // Show success message
+                alert('Thank you! Your consultation request has been submitted. We\'ll contact you within 2 hours to schedule your session.');
+                this.reset();
+                
+                // Hide event-specific questions
+                document.getElementById('wedding-questions').classList.add('hidden');
+                document.getElementById('corporate-questions').classList.add('hidden');
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.card, section > div').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

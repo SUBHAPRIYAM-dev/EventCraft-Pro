@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors */
+  --color-primary: #1a365d; /* Deep navy for trust and professional authority */
+  --color-primary-50: #e6f3ff;
+  --color-primary-100: #b3d9ff;
+  --color-primary-200: #80bfff;
+  --color-primary-300: #4da6ff;
+  --color-primary-400: #1a8cff;
+  --color-primary-500: #1a365d;
+  --color-primary-600: #153052;
+  --color-primary-700: #102947;
+  --color-primary-800: #0b223c;
+  --color-primary-900: #061b31;
+
+  /* Secondary Colors */
+  --color-secondary: #2d3748; /* Charcoal for sophisticated content hierarchy */
+  --color-secondary-50: #f7fafc;
+  --color-secondary-100: #edf2f7;
+  --color-secondary-200: #e2e8f0;
+  --color-secondary-300: #cbd5e0;
+  --color-secondary-400: #a0aec0;
+  --color-secondary-500: #718096;
+  --color-secondary-600: #4a5568;
+  --color-secondary-700: #2d3748;
+  --color-secondary-800: #1a202c;
+  --color-secondary-900: #171923;
+
+  /* Accent Colors */
+  --color-accent: #d69e2e; /* Warm gold for celebration and premium positioning */
+  --color-accent-50: #fef5e7;
+  --color-accent-100: #fdecc8;
+  --color-accent-200: #fbd38d;
+  --color-accent-300: #f6ad55;
+  --color-accent-400: #ed8936;
+  --color-accent-500: #d69e2e;
+  --color-accent-600: #b7791f;
+  --color-accent-700: #975a16;
+  --color-accent-800: #744210;
+  --color-accent-900: #5f370e;
+
+  /* Background Colors */
+  --color-background: #fafafa; /* Soft white for clean content canvas */
+  --color-surface: #ffffff; /* Pure white for card elements and forms */
+
+  /* Text Colors */
+  --color-text-primary: #2d3748; /* Charcoal for comfortable extended reading */
+  --color-text-secondary: #718096; /* Medium gray for supporting information */
+
+  /* Status Colors */
+  --color-success: #38a169; /* Forest green for positive confirmation */
+  --color-success-50: #f0fff4;
+  --color-success-100: #c6f6d5;
+  --color-success-200: #9ae6b4;
+  --color-success-300: #68d391;
+  --color-success-400: #48bb78;
+  --color-success-500: #38a169;
+  --color-success-600: #2f855a;
+  --color-success-700: #276749;
+  --color-success-800: #22543d;
+  --color-success-900: #1c4532;
+
+  --color-warning: #d69e2e; /* Gold for attention without alarm */
+  --color-error: #e53e3e; /* Warm red for helpful correction */
+  --color-error-50: #fed7d7;
+  --color-error-100: #feb2b2;
+  --color-error-200: #fc8181;
+  --color-error-300: #f56565;
+  --color-error-400: #e53e3e;
+  --color-error-500: #c53030;
+  --color-error-600: #9b2c2c;
+  --color-error-700: #742a2a;
+  --color-error-800: #63171b;
+  --color-error-900: #521b1b;
+
+  /* Border Colors */
+  --color-border: #e2e8f0; /* gray-200 equivalent */
+  --color-border-light: #f7fafc; /* gray-50 equivalent */
+
+  /* Shadow Variables */
+  --shadow-subtle: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-deep: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+  }
+
+  .font-script {
+    font-family: 'Dancing Script', cursive;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-out hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .btn-primary:hover {
+    box-shadow: var(--shadow-deep);
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-out hover:bg-secondary-800 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:ring-offset-2;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-out hover:bg-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .card {
+    @apply bg-surface rounded-lg p-6 transition-all duration-300 ease-out;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-deep);
+  }
+
+  .form-input {
+    @apply w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300 ease-out;
+  }
+
+  .text-fade-in {
+    animation: fadeIn 400ms ease-in-out;
+  }
+
+  .hero-parallax {
+    transform: translateY(0);
+    transition: transform 300ms ease-out;
+  }
+}
+
+@layer utilities {
+  .shadow-subtle {
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .shadow-deep {
+    box-shadow: var(--shadow-deep);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 400ms ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 400ms ease-in-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
